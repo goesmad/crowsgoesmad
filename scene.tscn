@@ -1,0 +1,226 @@
+[gd_scene load_steps=11 format=3 uid="uid://brv0iwccxoeqk"]
+
+[ext_resource type="Texture2D" uid="uid://dakp5vjvpsrbm" path="res://sprites/scarecrow.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://decstejn16eh" path="res://sprites/ground.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://kv110prho7tx" path="res://sprites/plants.png" id="4_2wddw"]
+[ext_resource type="Script" path="res://scene.gd" id="5"]
+[ext_resource type="Texture2D" uid="uid://bxye0vbe53tte" path="res://sprites/numbers.png" id="5_lgq8k"]
+[ext_resource type="Texture2D" uid="uid://ccxsohprtaoo3" path="res://sprites/shoot_to_start.png" id="7_0h0br"]
+[ext_resource type="Script" path="res://crow.gd" id="7_7mabo"]
+[ext_resource type="Texture2D" uid="uid://40uro1q6mcfq" path="res://sprites/crows.png" id="8_0qg8q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f556w"]
+size = Vector2(50, 40)
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(720, 128)
+
+[node name="Scene" type="Node2D"]
+script = ExtResource("5")
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Crow" type="Area2D" parent="Canvas"]
+position = Vector2(0, -200)
+script = ExtResource("7_7mabo")
+
+[node name="Sprite2D" type="Sprite2D" parent="Canvas/Crow"]
+z_index = 15
+z_as_relative = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_0qg8q")
+hframes = 6
+vframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/Crow"]
+shape = SubResource("RectangleShape2D_f556w")
+
+[node name="Wrap" type="Control" parent="Canvas"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AreaFloor" type="Control" parent="Canvas/Wrap"]
+anchors_preset = 0
+anchor_top = 0.8
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_right = -30.0
+
+[node name="TopCenter" type="Control" parent="Canvas/Wrap/AreaFloor"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+
+[node name="Floor" type="Area2D" parent="Canvas/Wrap/AreaFloor/TopCenter"]
+input_pickable = false
+monitoring = false
+monitorable = false
+
+[node name="ColorRect" type="ColorRect" parent="Canvas/Wrap/AreaFloor/TopCenter/Floor"]
+offset_left = -360.0
+offset_right = 360.0
+offset_bottom = 520.0
+color = Color(0.211765, 0.192157, 0.227451, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Canvas/Wrap/AreaFloor/TopCenter/Floor"]
+offset_left = -360.0
+offset_right = 1080.0
+offset_bottom = 160.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3")
+stretch_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/Wrap/AreaFloor/TopCenter/Floor"]
+visible = false
+position = Vector2(0, 64)
+shape = SubResource("1")
+
+[node name="Plants" type="Node2D" parent="Canvas/Wrap/AreaFloor/TopCenter"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/TopCenter/Plants"]
+texture_repeat = 3
+position = Vector2(0, -40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_2wddw")
+vframes = 5
+region_enabled = true
+region_rect = Rect2(0, 0, 1440, 800)
+
+[node name="Scarecrow" type="Node2D" parent="Canvas/Wrap/AreaFloor/TopCenter"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/TopCenter/Scarecrow"]
+position = Vector2(0, -40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1")
+vframes = 6
+
+[node name="Center" type="Control" parent="Canvas/Wrap/AreaFloor"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShootToStart" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/Center"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_0h0br")
+
+[node name="Left" type="Control" parent="Canvas/Wrap/AreaFloor"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+
+[node name="Ammo" type="Control" parent="Canvas/Wrap/AreaFloor/Left"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_bottom = -16.0
+grow_vertical = 2
+
+[node name="Value" type="Node2D" parent="Canvas/Wrap/AreaFloor/Left/Ammo"]
+
+[node name="1" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/Left/Ammo/Value"]
+position = Vector2(0, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_lgq8k")
+centered = false
+hframes = 10
+vframes = 2
+
+[node name="2" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/Left/Ammo/Value"]
+visible = false
+position = Vector2(16, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_lgq8k")
+centered = false
+hframes = 10
+vframes = 2
+
+[node name="3" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/Left/Ammo/Value"]
+visible = false
+position = Vector2(32, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_lgq8k")
+centered = false
+hframes = 10
+vframes = 2
+
+[node name="4" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/Left/Ammo/Value"]
+visible = false
+position = Vector2(48, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_lgq8k")
+centered = false
+hframes = 10
+vframes = 2
+
+[node name="Score" type="Control" parent="Canvas/Wrap/AreaFloor/Left"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 16.0
+offset_bottom = 16.0
+grow_vertical = 2
+
+[node name="Value" type="Node2D" parent="Canvas/Wrap/AreaFloor/Left/Score"]
+
+[node name="1" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/Left/Score/Value"]
+position = Vector2(0, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_lgq8k")
+centered = false
+hframes = 10
+vframes = 2
+
+[node name="2" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/Left/Score/Value"]
+visible = false
+position = Vector2(16, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_lgq8k")
+centered = false
+hframes = 10
+vframes = 2
+
+[node name="3" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/Left/Score/Value"]
+visible = false
+position = Vector2(32, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_lgq8k")
+centered = false
+hframes = 10
+vframes = 2
+
+[node name="4" type="Sprite2D" parent="Canvas/Wrap/AreaFloor/Left/Score/Value"]
+visible = false
+position = Vector2(48, -10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_lgq8k")
+centered = false
+hframes = 10
+vframes = 2
+
+[node name="Right" type="Control" parent="Canvas/Wrap/AreaFloor"]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+
+[connection signal="resized" from="Canvas/Wrap" to="." method="_on_Viewport_resized"]
